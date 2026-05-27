@@ -1,0 +1,187 @@
+/* Configurações Globais de Reset e Fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fundo Carmesim Refletivo com Padrão Hexagonal Sutil */
+body {
+    background-color: #990012; 
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 80%),
+        linear-gradient(30deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%), 
+        linear-gradient(150deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%), 
+        linear-gradient(270deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%), 
+        linear-gradient(330deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%), 
+        linear-gradient(90deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%), 
+        linear-gradient(210deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%);
+    background-size: 100% 100%, 40px 70px, 40px 70px, 40px 70px, 40px 70px, 40px 70px, 40px 70px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Container do Card - Retornado ao tamanho original proporcional */
+.card-container {
+    width: 360px;
+    height: 640px; 
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+/* Elemento interno que gerencia a rotação física */
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Classe acionada pelo JavaScript para girar o card em 180 graus */
+.card-container.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Propriedades compartilhadas pelas duas faces do Card */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; 
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    background: #000000;
+    overflow: hidden;
+    
+    /* NOVA BORDA: Vermelho Metálico Líquido Interativo via Variável CSS */
+    border: 3.5px solid transparent;
+    background-image: linear-gradient(#000000, #000000), 
+                      linear-gradient(var(--border-angle, 135deg), #500005, #b8000a, #ff4d5a, #b8000a, #500005);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    transition: background-image 0.2s ease;
+}
+
+/* Lado de trás do Card */
+.card-back {
+    transform: rotateY(180deg);
+    padding: 0; /* Imagem limpa sangrada de ponta a ponta */
+    background-image: linear-gradient(#000000, #000000), 
+                      linear-gradient(var(--border-angle, 135deg), #500005, #b8000a, #ff4d5a, #b8000a, #500005);
+}
+
+/* Camada dinâmica de Reflexo de Vidro e Brilho de Rotação */
+.glare {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 5;
+    mix-blend-mode: overlay;
+    transform: translateZ(1px);
+    transition: background 0.1s ease;
+}
+
+/* Imagem Traseira Ocupando todo o espaço disponível */
+.culture-img-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Blocos de Informações compactados para caber na proporção clássica */
+.block {
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+}
+
+/* Cabeçalho do Card */
+.header-block {
+    background-color: #e2e2e2;
+    text-align: center;
+    padding: 8px;
+}
+.header-block h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.header-block .subtitle {
+    font-size: 12px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* Bloco da Bandeira Expandida */
+.flag-block-full {
+    width: 100%;
+    height: 125px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+}
+.flag-block-full svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Bloco Central Escuro (Dados Gerais) */
+.info-block {
+    background-color: #252525;
+    color: #ffffff;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Lista de Estatísticas Ajustadas */
+.stats-block {
+    background-color: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1.6;
+    padding-left: 18px;
+}
+
+/* Rodapé de Instrução */
+.instructions-block {
+    background: transparent;
+    color: #ffffff;
+    text-align: center;
+    font-size: 11px;
+    padding: 2px 0 0 0;
+}
+
+/* Animação Pulsante Dinâmica */
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+.blink {
+    animation: pulse 2.5s infinite;
+}
